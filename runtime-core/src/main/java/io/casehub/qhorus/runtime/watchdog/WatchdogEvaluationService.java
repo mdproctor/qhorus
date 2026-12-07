@@ -448,7 +448,9 @@ public class WatchdogEvaluationService {
                 int    currentRun = 0;
                 double maxSim     = 0.0;
                 for (int i = 1; i < msgs.size(); i++) {
-                    double sim = similarityFunction.score(msgs.get(i - 1).content(), msgs.get(i).content());
+                    String ca = msgs.get(i - 1).content();
+                    String cb = msgs.get(i).content();
+                    double sim = (ca == null || cb == null) ? 0.0 : similarityFunction.score(ca, cb);
                     if (sim >= similarityThreshold) {
                         currentRun++;
                         maxSim = Math.max(maxSim, sim);
@@ -621,6 +623,7 @@ public class WatchdogEvaluationService {
                 for (int j = i + 1; j < senders.size(); j++) {
                     for (Message ma : bySender.get(senders.get(i))) {
                         for (Message mb : bySender.get(senders.get(j))) {
+                            if (ma.content() == null || mb.content() == null) continue;
                             double sim = similarityFunction.score(ma.content(), mb.content());
                             if (sim >= similarityThreshold) {
                                 similarPairs++;
