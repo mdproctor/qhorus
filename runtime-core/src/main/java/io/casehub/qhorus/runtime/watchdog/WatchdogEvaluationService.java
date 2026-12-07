@@ -37,6 +37,8 @@ import io.casehub.qhorus.runtime.config.QhorusConfig;
 import io.casehub.qhorus.runtime.instance.InstanceService;
 import io.casehub.qhorus.runtime.message.CommitmentService;
 import io.casehub.qhorus.runtime.message.MessageService;
+import io.casehub.platform.api.nlp.JaccardSimilarityFunction;
+import io.casehub.platform.api.nlp.SimilarityFunction;
 import jakarta.transaction.Transactional;
 import org.jboss.logging.Logger;
 
@@ -77,6 +79,8 @@ public class WatchdogEvaluationService {
     InstanceStore instanceStore;
     Consumer<WatchdogAlertEvent> alertConsumer;
     ContextPressureQuery contextPressureQuery;
+
+    SimilarityFunction                                 similarityFunction = JaccardSimilarityFunction.wordLevel();
     io.casehub.qhorus.api.store.ChannelMembershipStore channelMembershipStore;
     ChannelService channelService;
     InstanceService instanceService;
@@ -444,7 +448,7 @@ public class WatchdogEvaluationService {
                 int    currentRun = 0;
                 double maxSim     = 0.0;
                 for (int i = 1; i < msgs.size(); i++) {
-                    double sim = JaccardSimilarity.similarity(msgs.get(i - 1).content(), msgs.get(i).content());
+                    double sim = similarityFunction.score(msgs.get(i - 1).content(), msgs.get(i).content());
                     if (sim >= similarityThreshold) {
                         currentRun++;
                         maxSim = Math.max(maxSim, sim);
@@ -617,7 +621,7 @@ public class WatchdogEvaluationService {
                 for (int j = i + 1; j < senders.size(); j++) {
                     for (Message ma : bySender.get(senders.get(i))) {
                         for (Message mb : bySender.get(senders.get(j))) {
-                            double sim = JaccardSimilarity.similarity(ma.content(), mb.content());
+                            double sim = similarityFunction.score(ma.content(), mb.content());
                             if (sim >= similarityThreshold) {
                                 similarPairs++;
                                 maxSim = Math.max(maxSim, sim);
