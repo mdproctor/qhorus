@@ -32,7 +32,7 @@
         </dependency>
         <dependency>
             <groupId>io.casehub</groupId>
-            <artifactId>casehub-platform-api</artifactId>
+            <artifactId>casehub-qhorus-api</artifactId>
             <version>${project.version}</version>
         </dependency>
         <dependency>
@@ -140,7 +140,7 @@
                         </path>
                         <path>
                             <groupId>io.casehub</groupId>
-                            <artifactId>casehub-platform-api</artifactId>
+                            <artifactId>casehub-qhorus-api</artifactId>
                             <version>${project.version}</version>
                         </path>
                     </annotationProcessorPaths>
