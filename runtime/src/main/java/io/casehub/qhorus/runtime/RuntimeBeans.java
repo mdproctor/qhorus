@@ -17,6 +17,7 @@ import io.casehub.qhorus.api.message.ReactionChangedEvent;
 import io.casehub.qhorus.api.spi.ChannelProtocol;
 import io.casehub.qhorus.api.spi.PeerReviewRequestedEvent;
 import io.casehub.qhorus.api.spi.ProtocolLifecycleHandler;
+import io.casehub.qhorus.api.spi.ProtocolResolver;
 import io.casehub.qhorus.api.spi.RenderableProjection;
 import io.casehub.qhorus.api.spi.SummaryUpdateHook;
 import io.casehub.qhorus.api.store.ChannelBindingStore;
@@ -71,7 +72,6 @@ import io.casehub.qhorus.runtime.message.RoutingBridge;
 import io.casehub.qhorus.runtime.message.StoredMessageTypePolicy;
 import io.casehub.qhorus.runtime.message.TopicService;
 import io.casehub.qhorus.runtime.message.protocol.ProtocolLifecycleManager;
-import io.casehub.qhorus.api.spi.ProtocolResolver;
 import io.casehub.qhorus.runtime.message.protocol.ProtocolRegistry;
 import io.cloudevents.CloudEvent;
 import io.micrometer.core.instrument.MeterRegistry;
@@ -591,4 +591,58 @@ public class RuntimeBeans {
     void deliveryReconcile() {
         deliveryServiceInstance.get().reconcileAll();
     }
+
+// --- Notification / Subscription / Delivery NoOp defaults ---
+
+    @Produces
+    @DefaultBean
+    @ApplicationScoped
+    public io.casehub.qhorus.notification.NoOpNotificationStore noOpNotificationStore() {return new io.casehub.qhorus.notification.NoOpNotificationStore();}
+
+    @Produces
+    @DefaultBean
+    @ApplicationScoped
+    public io.casehub.qhorus.notification.PassthroughReplyHintResolver passthroughReplyHintResolver() {return new io.casehub.qhorus.notification.PassthroughReplyHintResolver();}
+
+    @Produces
+    @DefaultBean
+    @ApplicationScoped
+    public io.casehub.qhorus.notification.settings.NoOpNotificationPreferenceStore noOpNotificationPreferenceStore() {return new io.casehub.qhorus.notification.settings.NoOpNotificationPreferenceStore();}
+
+    @Produces
+    @DefaultBean
+    @ApplicationScoped
+    public io.casehub.qhorus.notification.settings.NoOpSuppressionStore noOpSuppressionStore() {return new io.casehub.qhorus.notification.settings.NoOpSuppressionStore();}
+
+    @Produces
+    @DefaultBean
+    @ApplicationScoped
+    public io.casehub.qhorus.subscription.NoOpSubscriptionStore noOpSubscriptionStore() {return new io.casehub.qhorus.subscription.NoOpSubscriptionStore();}
+
+    @Produces
+    @DefaultBean
+    @ApplicationScoped
+    public io.casehub.qhorus.subscription.NoOpEventTypeRegistry noOpEventTypeRegistry() {return new io.casehub.qhorus.subscription.NoOpEventTypeRegistry();}
+
+    @Produces
+    @DefaultBean
+    @ApplicationScoped
+    public io.casehub.qhorus.subscription.NoOpEntityWatcherProvider noOpEntityWatcherProvider() {return new io.casehub.qhorus.subscription.NoOpEntityWatcherProvider();}
+
+    @Produces
+    @DefaultBean
+    @ApplicationScoped
+    public io.casehub.qhorus.delivery.NoOpDeliveryChannelRegistry noOpDeliveryChannelRegistry() {return new io.casehub.qhorus.delivery.NoOpDeliveryChannelRegistry();}
+
+    @Produces
+    @DefaultBean
+    @ApplicationScoped
+    public io.casehub.qhorus.delivery.NoOpDeliveryAttemptStore noOpDeliveryAttemptStore() {return new io.casehub.qhorus.delivery.NoOpDeliveryAttemptStore();}
+
+    @Produces
+    @DefaultBean
+    @ApplicationScoped
+    public io.casehub.qhorus.delivery.NoOpDigestBuffer noOpDigestBuffer() {return new io.casehub.qhorus.delivery.NoOpDigestBuffer();}
+
+
 }
