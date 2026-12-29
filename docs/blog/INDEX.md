@@ -13,3 +13,4 @@
 | [2026-12-01-MP01-playbook-step-shapes.md](2026-12-01-MP01-playbook-step-shapes.md) | 2026-12-01 | Annotating 151 MCP tools with @GeneratePlugin to produce domain DSL step shapes for playbooks |
 | [2026-12-08-mdp01-the-match-that-forgot-its-case.md](2026-12-08-mdp01-the-match-that-forgot-its-case.md) | 2026-12-08 | Governance corpus matching now normalises input and patterns — case and whitespace no longer cause missed matches |
 | [2026-12-29-mdp01-notifications-come-home.md](2026-12-29-mdp01-notifications-come-home.md) | 2026-12-29 | Full extraction of notification/subscription/delivery infrastructure from platform to qhorus — 82 API types, 33 modules, all 10 repos updated |
+| [2026-12-29-mdp02-the-compiler-finds-the-edges.md](2026-12-29-mdp02-the-compiler-finds-the-edges.md) | 2026-12-29 | Running mvn verify after the notification migration uncovered circular dependencies, stale package declarations, and CDI wiring gaps invisible to -DskipTests |
