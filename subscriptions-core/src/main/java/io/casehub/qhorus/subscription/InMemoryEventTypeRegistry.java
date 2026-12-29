@@ -1,4 +1,4 @@
-package io.casehub.platform.subscription;
+package io.casehub.qhorus.subscription;
 
 import io.casehub.qhorus.api.subscription.EventTypeDescriptor;
 import io.casehub.qhorus.api.subscription.EventTypeRegistry;

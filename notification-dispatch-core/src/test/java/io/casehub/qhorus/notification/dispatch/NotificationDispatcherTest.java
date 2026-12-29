@@ -90,7 +90,7 @@ class NotificationDispatcherTest {
         final var suppressionEvaluator = new SuppressionEvaluator();
         final var channelRouter = new ChannelRouter(channelRegistry);
 
-        var deliveryAttemptStore = new io.casehub.platform.delivery.tracking.inmem.InMemoryDeliveryAttemptStore(10000);
+        var deliveryAttemptStore = new io.casehub.qhorus.delivery.tracking.inmem.InMemoryDeliveryAttemptStore(10000);
         var objectMapper = new com.fasterxml.jackson.databind.ObjectMapper();
         objectMapper.findAndRegisterModules();
         var deliveryTracker = new DeliveryTracker(deliveryAttemptStore, objectMapper, java.time.Duration.ofSeconds(30));
@@ -382,11 +382,11 @@ class NotificationDispatcherTest {
 
     @Test
     void dispatch_deliveryAttempt_hasCorrectSourceId() {
-        var notificationStore = new io.casehub.platform.notification.inmem.InMemoryNotificationStore(1000, e -> {}, e -> {}, e -> {});
+        var notificationStore = new io.casehub.qhorus.notification.inmem.InMemoryNotificationStore(1000, e -> {}, e -> {}, e -> {});
         channelRegistry = new InMemoryDeliveryChannelRegistry();
         var inAppDeliverer = new InAppNotificationDeliverer(notificationStore, channelRegistry);
 
-        var deliveryAttemptStore = new io.casehub.platform.delivery.tracking.inmem.InMemoryDeliveryAttemptStore(10000);
+        var deliveryAttemptStore = new io.casehub.qhorus.delivery.tracking.inmem.InMemoryDeliveryAttemptStore(10000);
         var objectMapper         = new com.fasterxml.jackson.databind.ObjectMapper();
         objectMapper.findAndRegisterModules();
         var deliveryTracker = new DeliveryTracker(deliveryAttemptStore, objectMapper, Duration.ofSeconds(30));

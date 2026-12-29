@@ -86,7 +86,7 @@ class DigestFlushSchedulerTest {
                         new DigestSchedule.Interval(Duration.ofHours(4)), null)),
                 null, Instant.now());
 
-        var deliveryAttemptStore = new io.casehub.platform.delivery.tracking.inmem.InMemoryDeliveryAttemptStore(10000);
+        var deliveryAttemptStore = new io.casehub.qhorus.delivery.tracking.inmem.InMemoryDeliveryAttemptStore(10000);
         var objectMapper = new ObjectMapper();
         objectMapper.findAndRegisterModules();
         var deliveryTracker = new DeliveryTracker(deliveryAttemptStore, objectMapper, Duration.ofSeconds(30));

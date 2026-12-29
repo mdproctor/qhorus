@@ -30,7 +30,7 @@ class DeliveryTrackerTest {
 
     @BeforeEach
     void setUp() {
-        store = new io.casehub.platform.delivery.tracking.inmem.InMemoryDeliveryAttemptStore(10000);
+        store = new io.casehub.qhorus.delivery.tracking.inmem.InMemoryDeliveryAttemptStore(10000);
         var objectMapper = new ObjectMapper();
         objectMapper.findAndRegisterModules();
         tracker = new DeliveryTracker(store, objectMapper, Duration.ofSeconds(30));

@@ -1,4 +1,4 @@
-package io.casehub.platform.subscription;
+package io.casehub.qhorus.subscription;
 
 import io.casehub.platform.api.expression.ExpressionEngineRegistry;
 import io.casehub.platform.api.mcp.DefaultValue;

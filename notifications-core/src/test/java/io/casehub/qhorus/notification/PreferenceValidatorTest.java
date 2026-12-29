@@ -1,4 +1,4 @@
-package io.casehub.platform.notification;
+package io.casehub.qhorus.notification;
 
 import io.casehub.qhorus.api.delivery.DeliveryChannelDescriptor;
 import io.casehub.qhorus.api.delivery.DeliveryChannelRegistry;
