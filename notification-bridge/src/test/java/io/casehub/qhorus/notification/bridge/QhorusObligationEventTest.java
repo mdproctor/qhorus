@@ -64,6 +64,6 @@ class QhorusObligationEventTest {
                 QhorusObligationEvent.Kind.FAILED, "t", "o", "r",
                 CHANNEL_ID, "ch", "s", "corr", "body");
 
-        assertThat(event).isInstanceOf(io.casehub.qhorus.api.subscription.SubscribableEvent.class);
+        assertThat(event).isInstanceOf(io.casehub.platform.api.subscription.SubscribableEvent.class);
     }
 }
