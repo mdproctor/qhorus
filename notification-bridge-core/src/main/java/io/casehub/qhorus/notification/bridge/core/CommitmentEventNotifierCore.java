@@ -1,6 +1,6 @@
 package io.casehub.qhorus.notification.bridge.core;
 
-import io.casehub.platform.api.subscription.SubscribableEvent;
+import io.casehub.qhorus.api.subscription.SubscribableEvent;
 import io.casehub.qhorus.api.message.Commitment;
 
 import io.casehub.qhorus.api.message.CommitmentDeclinedEvent;

@@ -1,7 +1,7 @@
 package io.casehub.qhorus.notification.bridge.core;
 
 import io.casehub.platform.api.identity.ActorType;
-import io.casehub.platform.api.subscription.SubscribableEvent;
+import io.casehub.qhorus.api.subscription.SubscribableEvent;
 import io.casehub.qhorus.api.channel.ChannelMembership;
 import io.casehub.qhorus.api.gateway.AgentChannelBackend;
 import io.casehub.qhorus.api.gateway.ChannelRef;

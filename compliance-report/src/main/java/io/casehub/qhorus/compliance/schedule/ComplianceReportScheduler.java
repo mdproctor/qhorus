@@ -1,7 +1,7 @@
 package io.casehub.qhorus.compliance.schedule;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import io.casehub.platform.api.delivery.DigestSchedule;
+import io.casehub.qhorus.api.delivery.DigestSchedule;
 import io.casehub.qhorus.compliance.core.format.ReportRenderingService;
 import io.casehub.qhorus.compliance.core.report.JudgmentFulfillmentReportService;
 import io.casehub.qhorus.compliance.core.report.ObligationReportService;
