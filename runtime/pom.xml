@@ -95,6 +95,20 @@
       <version>${project.version}</version>
     </dependency>
 
+    <!-- Notification dispatch — obligation observer, commitment lifecycle notifier -->
+    <dependency>
+      <groupId>io.casehub</groupId>
+      <artifactId>casehub-qhorus-notification-dispatch-core</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+
+    <!-- Subscriptions — obligation subscription seeder -->
+    <dependency>
+      <groupId>io.casehub</groupId>
+      <artifactId>casehub-qhorus-subscriptions-core</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+
     <!-- A2A protocol — JSON-RPC types, model records, client -->
     <dependency>
       <groupId>io.casehub</groupId>

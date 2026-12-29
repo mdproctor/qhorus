@@ -37,8 +37,6 @@
     <module>graphql</module>
     <module>a2a-outbound-core</module>
     <module>a2a-outbound</module>
-    <module>notification-bridge-core</module>
-    <module>notification-bridge</module>
     <module>compliance-report-core</module>
     <module>compliance-report</module>
     <module>push-core</module>
