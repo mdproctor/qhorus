@@ -56,6 +56,34 @@
     <module>cache</module>
     <module>corpus-llm</module>
     <module>examples</module>
+    <module>notifications-inmem-core</module>
+    <module>notifications-inmem</module>
+    <module>notifications-jpa-common</module>
+    <module>notifications-jpa</module>
+    <module>notifications-core</module>
+    <module>notifications</module>
+    <module>notification-settings-inmem-core</module>
+    <module>notification-settings-inmem</module>
+    <module>notification-settings-jpa-common</module>
+    <module>notification-settings-jpa</module>
+    <module>subscriptions-core</module>
+    <module>subscriptions</module>
+    <module>subscriptions-inmem-core</module>
+    <module>subscriptions-inmem</module>
+    <module>subscriptions-jpa-common</module>
+    <module>subscriptions-jpa</module>
+    <module>delivery-channel-inmem-core</module>
+    <module>delivery-channel-inmem</module>
+    <module>notification-dispatch-core</module>
+    <module>notification-dispatch</module>
+    <module>delivery-tracking-inmem-core</module>
+    <module>delivery-tracking-inmem</module>
+    <module>delivery-tracking-jpa-common</module>
+    <module>delivery-tracking-jpa</module>
+    <module>digest-inmem-core</module>
+    <module>digest-inmem</module>
+    <module>digest-jpa-common</module>
+    <module>digest-jpa</module>
   </modules>
 
   <scm>
@@ -147,6 +175,11 @@
         <module>websocket-observer-spring</module>
         <module>qhorus-rest-spring</module>
         <module>spring-integration-test</module>
+        <module>notifications-spring-jpa</module>
+        <module>notification-settings-spring-jpa</module>
+        <module>subscriptions-spring-jpa</module>
+        <module>delivery-tracking-spring-jpa</module>
+        <module>digest-spring-jpa</module>
       </modules>
     </profile>
     <profile>
