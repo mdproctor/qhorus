@@ -34,6 +34,49 @@ Any Quarkus app adds `io.casehub:casehub-qhorus` as a dependency and its agents 
 | `agent-card-signing` | `casehub-qhorus-agent-card-signing` | Optional -- JWS (Ed25519) signing for agent cards at `/.well-known/agent.json`; JWKS endpoint at `/.well-known/jwks.json`; inbound card verification; trust score bonus for verified agents. Requires `SigningProvider` backend on classpath -- unsigned pass-through when absent |
 | `compliance-report` | `casehub-qhorus-compliance-report` | Optional -- EU AI Act compliance evidence export (attribution, obligation, violation, trust history, provenance, judgment attribution, judgment fulfillment reports). Supports JSON, CSV, HTML, and PDF formats via `Accept` header content negotiation. PDF requires `casehub-platform-pdf` on classpath for PDF/A-2b output. Digital signatures (PAdES embedded for PDF, CAdES detached .p7s for JSON/CSV) require `casehub-platform-signing` on classpath -- automatic when configured, unsigned pass-through when not |
 
+### Notification system (migrated from platform, qhorus#572)
+
+| Module | ArtifactId | When to use |
+|--------|-----------|-------------|
+| `notifications` | `casehub-qhorus-notifications` | REST + SSE -- list, mark-read, dismiss, unread-count, preferences, suppression |
+| `notifications-inmem` | `casehub-qhorus-notifications-inmem` | In-memory notification store (test/ephemeral) |
+| `notifications-jpa` | `casehub-qhorus-notifications-jpa` | JPA notification store (production) -- keyset pagination, retention scheduler |
+| `notification-dispatch` | `casehub-qhorus-notification-dispatch` | Three-path delivery pipeline (digest/suppress/immediate) |
+| `notification-settings-inmem` | `casehub-qhorus-notification-settings-inmem` | In-memory preference/suppression store |
+| `notification-settings-jpa` | `casehub-qhorus-notification-settings-jpa` | JPA preference/suppression store -- JSON TEXT columns, retention scheduler |
+| `subscriptions` | `casehub-qhorus-subscriptions` | Subscription matching engine + REST -- alpha network wiring |
+| `subscriptions-inmem` | `casehub-qhorus-subscriptions-inmem` | In-memory subscription store (test/ephemeral) |
+| `subscriptions-jpa` | `casehub-qhorus-subscriptions-jpa` | JPA subscription store (production) -- OR-disjunction scope queries |
+| `delivery-channel-inmem` | `casehub-qhorus-delivery-channel-inmem` | Channel-to-deliverer registry (**production** -- channels are static) |
+| `delivery-tracking-inmem` | `casehub-qhorus-delivery-tracking-inmem` | In-memory `DeliveryAttemptStore` |
+| `delivery-tracking-jpa` | `casehub-qhorus-delivery-tracking-jpa` | JPA `DeliveryAttemptStore` -- `SKIP LOCKED` claims, retention purge |
+| `digest-inmem` | `casehub-qhorus-digest-inmem` | In-memory `DigestBuffer` |
+| `digest-jpa` | `casehub-qhorus-digest-jpa` | JPA `DigestBuffer` -- locked drain and transactional handoff |
+
+`SubscribableEvent` (the foundational event contract) remains in `platform-api`. Domain modules implement it; qhorus notification modules consume it.
+
+### Notification Flyway locations
+
+Add these to your Flyway config when using JPA notification modules:
+
+| JPA module | Flyway location |
+|------------|----------------|
+| `notifications-jpa` | `classpath:db/notification/migration` |
+| `notification-settings-jpa` | `classpath:db/notification-settings/migration` |
+| `subscriptions-jpa` | `classpath:db/subscription/migration` |
+| `delivery-tracking-jpa` | `classpath:db/delivery-tracking/migration` |
+| `digest-jpa` | `classpath:db/digest/migration` |
+
+### Notification Spring modules
+
+| Spring Module | Quarkus Counterpart | What it provides |
+|---------------|-------------------|------------------|
+| `casehub-qhorus-notifications-spring-jpa` | `notifications-jpa` | Spring Data JPA `NotificationStore` with retention scheduler |
+| `casehub-qhorus-notification-settings-spring-jpa` | `notification-settings-jpa` | Spring Data JPA `NotificationPreferenceStore` + `SuppressionStore` |
+| `casehub-qhorus-subscriptions-spring-jpa` | `subscriptions-jpa` | Spring Data JPA `SubscriptionStore` |
+| `casehub-qhorus-delivery-tracking-spring-jpa` | `delivery-tracking-jpa` | Spring Data JPA `DeliveryAttemptStore` with `SKIP LOCKED` claims |
+| `casehub-qhorus-digest-spring-jpa` | `digest-jpa` | Spring Data JPA `DigestBuffer` |
+
 Optional modules activate by classpath presence -- no configuration needed beyond adding the dependency.
 
 ---

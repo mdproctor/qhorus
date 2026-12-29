@@ -39,6 +39,40 @@
 | `e2e-cluster` | `casehub-qhorus-e2e-cluster` | Podman E2E tests for distributed mesh (7 test classes, `-Pwith-e2e-cluster`). |
 | `runtime-core` | `casehub-qhorus-runtime-core` | Framework-neutral POJOs -- `CausalGraphCore`, `SpaceCore`, `ChannelCore`, `GovernanceActDetector`, `GovernanceActMatchingService`, protocol POJOs. |
 | `runtime-spring` | `casehub-qhorus-runtime-spring` | Spring Boot auto-config for qhorus runtime. |
+| **Notification subsystem (migrated from platform, qhorus#572)** | | |
+| `notifications-core` | `casehub-qhorus-notifications-core` | Framework-neutral notification POJOs |
+| `notifications` | `casehub-qhorus-notifications` | Quarkus CDI -- REST + SSE, list, mark-read, dismiss, unread-count, preferences, suppression |
+| `notifications-inmem-core` | `casehub-qhorus-notifications-inmem-core` | Framework-neutral in-memory notification store |
+| `notifications-inmem` | `casehub-qhorus-notifications-inmem` | Quarkus CDI -- in-memory `NotificationStore` with bounded eviction, cursor pagination |
+| `notifications-jpa-common` | `casehub-qhorus-notifications-jpa-common` | JPA entities + Flyway migrations for notifications |
+| `notifications-jpa` | `casehub-qhorus-notifications-jpa` | Quarkus CDI -- JPA `NotificationStore` with keyset pagination, retention scheduler |
+| `notification-settings-inmem-core` | `casehub-qhorus-notification-settings-inmem-core` | Framework-neutral in-memory preference/suppression store |
+| `notification-settings-inmem` | `casehub-qhorus-notification-settings-inmem` | Quarkus CDI -- in-memory `NotificationPreferenceStore` + `SuppressionStore` |
+| `notification-settings-jpa-common` | `casehub-qhorus-notification-settings-jpa-common` | JPA entities + Flyway migrations for notification settings |
+| `notification-settings-jpa` | `casehub-qhorus-notification-settings-jpa` | Quarkus CDI -- JPA preference/suppression store with JSON TEXT columns, retention scheduler |
+| `notification-dispatch-core` | `casehub-qhorus-notification-dispatch-core` | Framework-neutral dispatch pipeline POJOs |
+| `notification-dispatch` | `casehub-qhorus-notification-dispatch` | Quarkus CDI -- three-path delivery (digest/suppress/immediate); `DigestFlushScheduler`; `DeliveryRetryProcessor` |
+| `subscriptions-core` | `casehub-qhorus-subscriptions-core` | Framework-neutral subscription matching POJOs |
+| `subscriptions` | `casehub-qhorus-subscriptions` | Quarkus CDI -- subscription matching engine + REST, alpha network wiring, expression compilation |
+| `subscriptions-inmem-core` | `casehub-qhorus-subscriptions-inmem-core` | Framework-neutral in-memory subscription store |
+| `subscriptions-inmem` | `casehub-qhorus-subscriptions-inmem` | Quarkus CDI -- in-memory `SubscriptionStore` with scope-aware matching |
+| `subscriptions-jpa-common` | `casehub-qhorus-subscriptions-jpa-common` | JPA entities + Flyway migrations for subscriptions |
+| `subscriptions-jpa` | `casehub-qhorus-subscriptions-jpa` | Quarkus CDI -- JPA `SubscriptionStore` with OR-disjunction scope queries |
+| `delivery-channel-inmem-core` | `casehub-qhorus-delivery-channel-inmem-core` | Framework-neutral delivery channel registry |
+| `delivery-channel-inmem` | `casehub-qhorus-delivery-channel-inmem` | Quarkus CDI -- channel-to-deliverer registry (**production implementation** -- channels are static) |
+| `delivery-tracking-inmem-core` | `casehub-qhorus-delivery-tracking-inmem-core` | Framework-neutral in-memory delivery tracking |
+| `delivery-tracking-inmem` | `casehub-qhorus-delivery-tracking-inmem` | Quarkus CDI -- in-memory `DeliveryAttemptStore` |
+| `delivery-tracking-jpa-common` | `casehub-qhorus-delivery-tracking-jpa-common` | JPA entities + Flyway migrations for delivery tracking |
+| `delivery-tracking-jpa` | `casehub-qhorus-delivery-tracking-jpa` | Quarkus CDI -- JPA `DeliveryAttemptStore` with `SKIP LOCKED` claims, retention purge |
+| `digest-inmem-core` | `casehub-qhorus-digest-inmem-core` | Framework-neutral in-memory digest buffer |
+| `digest-inmem` | `casehub-qhorus-digest-inmem` | Quarkus CDI -- in-memory `DigestBuffer` |
+| `digest-jpa-common` | `casehub-qhorus-digest-jpa-common` | JPA entities + Flyway migrations for digest |
+| `digest-jpa` | `casehub-qhorus-digest-jpa` | Quarkus CDI -- JPA `DigestBuffer` with locked drain and transactional handoff |
+| `notifications-spring-jpa` | `casehub-qhorus-notifications-spring-jpa` | Spring Data JPA `NotificationStore` with retention scheduler |
+| `notification-settings-spring-jpa` | `casehub-qhorus-notification-settings-spring-jpa` | Spring Data JPA `NotificationPreferenceStore` + `SuppressionStore` |
+| `subscriptions-spring-jpa` | `casehub-qhorus-subscriptions-spring-jpa` | Spring Data JPA `SubscriptionStore` |
+| `delivery-tracking-spring-jpa` | `casehub-qhorus-delivery-tracking-spring-jpa` | Spring Data JPA `DeliveryAttemptStore` with `SKIP LOCKED` claims |
+| `digest-spring-jpa` | `casehub-qhorus-digest-spring-jpa` | Spring Data JPA `DigestBuffer` |
 | `*-core` / `*-spring` | (various) | Dual-framework variants for connector-backend, slack-channel, webhook-observer, notification-bridge, a2a-outbound, a2a-push, compliance-report, postgres-broadcaster, push, agent-card-signing. |
 | `graphql-spring` | `casehub-qhorus-graphql-spring` | Spring GraphQL controllers for qhorus domain. |
 | `qhorus-rest-spring` | `casehub-qhorus-rest-spring` | Spring REST controllers for qhorus domain. |
@@ -54,6 +88,43 @@ Five categories across `api/`:
 - **`api/gateway/`** -- Integration contracts: channel backend hierarchy (`AgentChannelBackend`, `HumanParticipatingChannelBackend`, `HumanObserverChannelBackend`), `MessageObserver`, `ChannelActivityBroadcaster`, inbound normalisation (`InboundNormaliser`, `NormalisedMessage`, `InboundHumanMessage`), outbound messaging (`OutboundMessage`), delivery (`DeliveryGuarantee`, `DeliveryCursor`), lifecycle events (`ChannelInitialisedEvent`, `ChannelClosedEvent`, `CommitmentStateChangedEvent`).
 - **`api/channel/`, `api/message/`** -- Service facades and domain records: mutating facades (`ChannelManager`, `MessageDispatcher`, `ConsumerMessaging`, `TopicManager`, `MembershipManager`, `PresenceTracker`, `ReactionManager`) and reader interfaces (`ChannelReader`); domain records (`Channel`, `Message`, `MessageView`, `Commitment`, `ChannelSummary`, `Topic`, `Reaction`, etc.).
 - **`api/watchdog/`** -- Watchdog domain types: `WatchdogConditionType` (11 conditions), `Watchdog` record, `WatchdogAlertEvent`, `WatchdogAlertRouter` SPI, sealed `AlertContext` hierarchy with typed context records for each condition.
+
+---
+
+## Notification Data Flow
+
+Migrated from casehub-platform (qhorus#572). `SubscribableEvent` remains in `platform-api` as a foundational contract.
+
+1. Domain modules produce `SubscribableEvent` into the notification DataSource
+2. `SubscriptionEngine` evaluates against alpha network, fires `SubscriptionMatched`
+3. `NotificationDispatcher` resolves targets, applies template, checks suppression, routes to channels
+4. `DestinationResolver` resolves per-user or per-tenant delivery destinations
+5. `NotificationStore` persists, fires `NotificationCreated`
+6. REST + SSE endpoints expose to clients
+7. `DeliveryChannelRegistry` maps channels to `NotificationDeliverer` implementations
+8. Delivery tracked by `DeliveryAttemptStore`; digests buffered by `DigestBuffer`
+9. Engagement events (`EngagementType`: OPENED/CLICKED/DISMISSED/REPLIED/CONVERTED) recorded via `EngagementCallbackHandler`
+
+Digest dispatch uses `DigestBuffer.drain(key, transfer)` to persist the delivery attempt before removing buffered notifications. Both JPA adapters execute this handoff in one transaction and select rows with `PESSIMISTIC_WRITE` / `SKIP LOCKED`, so overlapping drains do not return the same rows. Delivery remains at least once.
+
+**Modular target kinds:** USER targets (USER, GROUP, EVENT_FIELD, ENTITY_WATCHERS) get the full pipeline. NON_USER targets (AGENT, SYSTEM) skip suppression/preferences and route via `CdiEventDeliverer`.
+
+### NoOp DefaultBeans (notification SPIs)
+
+Defined in `runtime-core`. Each is displaced when the corresponding `-inmem` or `-jpa` module is on the classpath.
+
+| NoOp | SPI it displaces |
+|------|-----------------|
+| `NoOpNotificationStore` | `NotificationStore` |
+| `NoOpNotificationPreferenceStore` | `NotificationPreferenceStore` |
+| `NoOpSuppressionStore` | `SuppressionStore` |
+| `NoOpSubscriptionStore` | `SubscriptionStore` |
+| `NoOpEventTypeRegistry` | `EventTypeRegistry` |
+| `NoOpEntityWatcherProvider` | `EntityWatcherProvider` |
+| `NoOpDeliveryChannelRegistry` | `DeliveryChannelRegistry` |
+| `NoOpDeliveryAttemptStore` | `DeliveryAttemptStore` |
+| `NoOpDigestBuffer` | `DigestBuffer` |
+| `PassthroughReplyHintResolver` | `ReplyHintResolver` |
 
 ---
 

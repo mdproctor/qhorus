@@ -96,6 +96,10 @@ check for an active issue. If none, run issue-workflow Phase 1 first.
 | Watchdog evaluation | `docs/guides/contributor-guide.md` | §Watchdog Evaluation |
 | Principal integration | `docs/guides/contributor-guide.md` | §Principal Integration |
 | Compliance signing | `docs/guides/contributor-guide.md` | §Compliance Signing Pipeline |
+| Notification data flow | `docs/guides/contributor-guide.md` | §Notification Data Flow |
+| Notification NoOp beans | `docs/guides/contributor-guide.md` | §NoOp DefaultBeans (notification SPIs) |
+| Notification modules | `docs/guides/consumer-guide.md` | §Notification system |
+| Notification Flyway | `docs/guides/consumer-guide.md` | §Notification Flyway locations |
 | Modules to depend on | `docs/guides/consumer-guide.md` | §Modules to Depend On |
 | Store SPIs | `docs/guides/consumer-guide.md` | §Store SPIs |
 | MCP tool surface | `docs/guides/consumer-guide.md` | §MCP Tool Surface |
