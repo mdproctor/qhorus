@@ -1,1 +1,1 @@
-io.casehub.platform.delivery.digest.spring.jpa.DigestJpaAutoConfiguration
+io.casehub.qhorus.delivery.digest.spring.jpa.DigestJpaAutoConfiguration

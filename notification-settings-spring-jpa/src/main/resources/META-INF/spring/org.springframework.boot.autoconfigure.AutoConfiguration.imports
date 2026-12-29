@@ -1,1 +1,1 @@
-io.casehub.platform.notification.settings.spring.jpa.NotificationSettingsJpaAutoConfiguration
+io.casehub.qhorus.notification.settings.spring.jpa.NotificationSettingsJpaAutoConfiguration

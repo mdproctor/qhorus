@@ -1,1 +1,1 @@
-io.casehub.platform.subscription.spring.jpa.SubscriptionsJpaAutoConfiguration
+io.casehub.qhorus.subscription.spring.jpa.SubscriptionsJpaAutoConfiguration
