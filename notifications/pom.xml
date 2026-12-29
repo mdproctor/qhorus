@@ -65,6 +65,12 @@
         <!-- Test dependencies -->
         <dependency>
             <groupId>io.casehub</groupId>
+            <artifactId>casehub-qhorus-runtime-core</artifactId>
+            <version>${project.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.casehub</groupId>
             <artifactId>casehub-qhorus-notifications-inmem</artifactId>
             <version>${project.version}</version>
             <scope>test</scope>
