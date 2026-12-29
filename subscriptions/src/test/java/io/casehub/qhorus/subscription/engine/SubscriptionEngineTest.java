@@ -10,7 +10,7 @@ import io.casehub.qhorus.api.notification.NotificationSeverity;
 import io.casehub.platform.api.path.Path;
 import io.casehub.qhorus.api.subscription.NotificationTarget;
 import io.casehub.qhorus.api.subscription.NotificationTemplate;
-import io.casehub.qhorus.api.subscription.SubscribableEvent;
+import io.casehub.platform.api.subscription.SubscribableEvent;
 import io.casehub.qhorus.api.subscription.Subscription;
 import io.casehub.qhorus.api.subscription.SubscriptionCreated;
 import io.casehub.qhorus.api.subscription.SubscriptionDeleted;

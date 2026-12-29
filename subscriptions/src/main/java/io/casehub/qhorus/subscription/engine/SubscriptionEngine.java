@@ -13,7 +13,7 @@ import io.casehub.platform.api.expression.ExpressionEngineRegistry;
 import io.casehub.platform.api.expression.ExpressionEvaluator;
 import io.casehub.platform.api.expression.JQExpressionEvaluator;
 import io.casehub.platform.api.expression.MvelExpressionEvaluator;
-import io.casehub.qhorus.api.subscription.SubscribableEvent;
+import io.casehub.platform.api.subscription.SubscribableEvent;
 import io.casehub.qhorus.api.subscription.Subscription;
 import io.casehub.qhorus.api.subscription.SubscriptionCreated;
 import io.casehub.qhorus.api.subscription.SubscriptionDeleted;

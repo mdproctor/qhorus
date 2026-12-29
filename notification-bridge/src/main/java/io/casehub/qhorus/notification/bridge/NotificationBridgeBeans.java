@@ -2,7 +2,7 @@ package io.casehub.qhorus.notification.bridge;
 
 import io.casehub.platform.api.datasource.DataSource;
 import io.casehub.platform.api.datasource.DataSourceRegistry;
-import io.casehub.qhorus.api.subscription.SubscribableEvent;
+import io.casehub.platform.api.subscription.SubscribableEvent;
 import io.casehub.qhorus.api.subscription.SubscriptionStore;
 import io.casehub.qhorus.api.store.ChannelMembershipStore;
 import io.casehub.qhorus.api.store.CommitmentStore;
