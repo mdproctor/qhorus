@@ -1,1 +1,2 @@
 io.casehub.qhorus.runtime.spring.RuntimeAutoConfiguration
+io.casehub.qhorus.runtime.spring.NotificationAutoConfiguration

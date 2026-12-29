@@ -380,7 +380,8 @@ public class RuntimeAutoConfiguration {
                 (dispatch, messageId, commitmentId, occurredAt, routingOutcome, advisories) ->
                         new io.casehub.qhorus.runtime.ledger.LedgerWriteOutcome(null, null, null),
                 null, null,
-                channelMembershipStore, config.correction().maxPerMessage());
+                channelMembershipStore, config.correction().maxPerMessage(),
+                null, config.mesh().participationPolicy());
     }
 
     // ── Strip classes ─────────────────────────────────────────────────────

@@ -310,8 +310,11 @@ public class QhorusConfigProperties implements QhorusConfig {
 
     public static class GovernanceProps implements Governance {
         private MatchingProps matching = new MatchingProps();
+        private CorpusExpansionProps corpusExpansion = new CorpusExpansionProps();
         @Override public Matching matching() {return matching;}
+        @Override public CorpusExpansion corpusExpansion() {return corpusExpansion;}
         public void setMatching(MatchingProps v) {this.matching = v;}
+        public void setCorpusExpansion(CorpusExpansionProps v) {this.corpusExpansion = v;}
 
         public static class MatchingProps implements Matching {
             private boolean enabled = true;
@@ -320,6 +323,15 @@ public class QhorusConfigProperties implements QhorusConfig {
             @Override public boolean logUnmatched() {return logUnmatched;}
             public void setEnabled(boolean v) {this.enabled = v;}
             public void setLogUnmatched(boolean v) {this.logUnmatched = v;}
+        }
+
+        public static class CorpusExpansionProps implements CorpusExpansion {
+            private boolean enabled = true;
+            private double qualityThreshold = 0.8;
+            @Override public boolean enabled() {return enabled;}
+            @Override public double qualityThreshold() {return qualityThreshold;}
+            public void setEnabled(boolean v) {this.enabled = v;}
+            public void setQualityThreshold(double v) {this.qualityThreshold = v;}
         }
     }
 
@@ -344,6 +356,10 @@ public class QhorusConfigProperties implements QhorusConfig {
         private java.util.Map<String, String>                   policyOverrides;
         private java.util.Map<String, String>                   metadata;
         private ConnectorConfigProps                            connector;
+        private String                                          boundGroupId;
+        private io.casehub.qhorus.api.channel.ChannelVisibility visibility;
+        private io.casehub.qhorus.api.channel.ParticipationPolicyMode participationPolicy;
+        private List<io.casehub.qhorus.api.governance.GovernanceExtractionLayer> governanceLayers;
 
         @Override
         public io.casehub.qhorus.api.channel.ChannelSemantic semantic()                  {return semantic;}
@@ -444,6 +460,23 @@ public class QhorusConfigProperties implements QhorusConfig {
         public void setMetadata(java.util.Map<String, String> v)                         {this.metadata = v;}
 
         public void setConnector(ConnectorConfigProps v)                                 {this.connector = v;}
+
+        @Override
+        public Optional<String> boundGroupId()                                           {return Optional.ofNullable(boundGroupId);}
+
+        @Override
+        public Optional<io.casehub.qhorus.api.channel.ChannelVisibility> visibility()   {return Optional.ofNullable(visibility);}
+
+        @Override
+        public Optional<io.casehub.qhorus.api.channel.ParticipationPolicyMode> participationPolicy() {return Optional.ofNullable(participationPolicy);}
+
+        @Override
+        public Optional<List<io.casehub.qhorus.api.governance.GovernanceExtractionLayer>> governanceLayers() {return Optional.ofNullable(governanceLayers);}
+
+        public void setBoundGroupId(String v)                                            {this.boundGroupId = v;}
+        public void setVisibility(io.casehub.qhorus.api.channel.ChannelVisibility v)     {this.visibility = v;}
+        public void setParticipationPolicy(io.casehub.qhorus.api.channel.ParticipationPolicyMode v) {this.participationPolicy = v;}
+        public void setGovernanceLayers(List<io.casehub.qhorus.api.governance.GovernanceExtractionLayer> v) {this.governanceLayers = v;}
     }
 
     public static class ConnectorConfigProps implements ChannelConfig.ConnectorConfig {
